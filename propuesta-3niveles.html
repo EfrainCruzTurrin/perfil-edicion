@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Página privada: solo entra quien tenga el enlace. No sale en Google ni está enlazada desde ninguna otra página. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Propuesta de edición · Perfil Edición</title>
+  <meta name="theme-color" content="#F8F7F3">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="Perfil Edición">
+  <meta property="og:title" content="Propuesta de edición · 3 niveles">
+  <meta property="og:description" content="El mismo video editado en tres niveles, para que elijas el que va con tu marca.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Inconsolata:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Las tres tarjetas de nivel: video, precio y qué incluye */
+    .niveles { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 900px) { .niveles { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+    .nivel { display: flex; flex-direction: column; align-items: center; gap: 16px;
+      background: var(--papel); border: var(--borde) solid var(--tinta); border-radius: var(--radio);
+      padding: 24px 18px 26px; box-shadow: var(--sombra-x) var(--sombra-y) 0 var(--tinta); }
+    .nivel--medio { box-shadow: var(--sombra-x) var(--sombra-y) 0 var(--acento); }
+    .nivel__etiqueta { font-family: var(--f-etiqueta); font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+    .nivel__precio { font-family: var(--f-nombre); font-weight: 700; font-size: 52px; line-height: 1; }
+    .nivel__precio small { font-family: var(--f-texto); font-weight: 500; font-size: 16px; color: var(--gris); }
+    .nivel__lista { display: grid; gap: 10px; width: 100%; max-width: 300px; font-size: 16px; }
+    .nivel__lista li { padding-left: 26px; position: relative; }
+    .nivel__lista li::before { content: "✓"; position: absolute; left: 0; color: var(--bien); font-weight: 700; }
+    .nivel__lista li.mas { font-family: var(--f-etiqueta); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--acento); padding-left: 0; }
+    .nivel__lista li.mas::before { content: none; }
+    .nivel .boton { width: 100%; justify-content: center; font-size: 17px; min-height: 52px; margin-top: 4px; }
+    .nota { margin-top: 44px; max-width: 620px; font-size: 15px; color: var(--gris); }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="index.html" aria-label="Perfil Edición">
+        <svg class="logo__simbolo" viewBox="17 19 66 61" aria-hidden="true" focusable="false">
+          <g transform="translate(5 6)" fill="#111111" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="22" width="56" height="40" rx="4"/><line x1="48" y1="56" x2="48" y2="72"/></g>
+          <rect x="20" y="22" width="56" height="40" rx="4" fill="#F8F7F3"/>
+          <g fill="none" stroke="#1259C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M55 62 H72 Q76 62 76 58 V26 Q76 22 72 22 H24 Q20 22 20 26 V58 Q20 62 24 62 H41"/>
+            <line x1="32" y1="22" x2="32" y2="62"/><line x1="64" y1="22" x2="64" y2="62"/>
+            <line x1="20" y1="35.3" x2="32" y2="35.3"/><line x1="20" y1="48.7" x2="32" y2="48.7"/>
+            <line x1="64" y1="35.3" x2="76" y2="35.3"/><line x1="64" y1="48.7" x2="76" y2="48.7"/>
+            <polygon points="43.5,35 54,42 43.5,49" fill="#1259C3"/>
+            <line x1="48" y1="56" x2="48" y2="72"/>
+          </g>
+        </svg>
+        <span class="logo__nombre">Perfil Edición</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion seccion--primera">
+      <div class="contenedor">
+        <p class="etiqueta">Propuesta</p>
+        <h1 class="titulo">El mismo video, en <em>tres niveles</em></h1>
+        <p class="intro">Tomé un mismo video crudo y lo edité de tres maneras, para que veas la diferencia y elijas la que va con tu marca. Toca cada video para verlo con sonido. Los precios son por video.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-label="Los tres niveles">
+      <div class="contenedor">
+        <div class="niveles">
+
+          <article class="nivel">
+            <p class="nivel__etiqueta">Nivel 1 · Esencial</p>
+            <figure class="celular celular--chico">
+              <span class="celular__parlante" aria-hidden="true"></span>
+              <video class="celular__video" src="videos/nivel-15.mp4" poster="videos/nivel-15.jpg" controls preload="none" playsinline aria-label="Video editado en el nivel Esencial"></video>
+            </figure>
+            <p class="nivel__precio">US$15 <small>por video</small></p>
+            <ul class="nivel__lista" role="list">
+              <li>Subtítulos dinámicos, palabra por palabra</li>
+              <li>Palabra clave resaltada</li>
+              <li>Zooms en los cortes</li>
+              <li>3 a 5 imágenes o clips a pantalla completa</li>
+              <li>Efectos de sonido y música</li>
+            </ul>
+            <a class="boton boton--tinta" href="#elegir" data-nivel="Esencial (US$15)">Elegir Esencial</a>
+          </article>
+
+          <article class="nivel nivel--medio">
+            <p class="nivel__etiqueta">Nivel 2 · Dinámico</p>
+            <figure class="celular celular--chico">
+              <span class="celular__parlante" aria-hidden="true"></span>
+              <video class="celular__video" src="videos/nivel-25.mp4" poster="videos/nivel-25.jpg" controls preload="none" playsinline aria-label="Video editado en el nivel Dinámico"></video>
+            </figure>
+            <p class="nivel__precio">US$25 <small>por video</small></p>
+            <ul class="nivel__lista" role="list">
+              <li class="mas">Todo lo del Esencial, más:</li>
+              <li>Imágenes y clips casi continuos (b-roll)</li>
+              <li>Transiciones con movimiento (film burn)</li>
+              <li>Gancho y texto grande animado</li>
+              <li>Efectos de sonido completos</li>
+              <li>Portada</li>
+            </ul>
+            <a class="boton boton--acento" href="#elegir" data-nivel="Dinámico (US$25)">Elegir Dinámico</a>
+          </article>
+
+          <article class="nivel">
+            <p class="nivel__etiqueta">Nivel 3 · Completo</p>
+            <figure class="celular celular--chico">
+              <span class="celular__parlante" aria-hidden="true"></span>
+              <video class="celular__video" src="videos/nivel-35.mp4" poster="videos/nivel-35.jpg" controls preload="none" playsinline aria-label="Video editado en el nivel Completo"></video>
+            </figure>
+            <p class="nivel__precio">US$35 <small>por video</small></p>
+            <ul class="nivel__lista" role="list">
+              <li class="mas">Todo lo del Dinámico, más:</li>
+              <li>Motion graphics con la marca (colores, tipografía, logo)</li>
+              <li>Celular, comentarios y tarjetas animadas</li>
+              <li>Transición propia de tu marca</li>
+              <li>Cierre con tu logo</li>
+            </ul>
+            <a class="boton boton--tinta" href="#elegir" data-nivel="Completo (US$35)">Elegir Completo</a>
+          </article>
+
+        </div>
+        <p class="nota">Estos tres videos salen del mismo crudo para que la comparación sea justa. En tu caso, trabajo con tu material y tu marca.</p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--acento" id="elegir">
+      <div class="contenedor">
+        <h2 class="titulo">¿Cuál va con <em>tu marca</em>?</h2>
+        <p class="intro">Escríbeme por WhatsApp con el nivel que más te gustó y empezamos.</p>
+        <a class="boton boton--papel" id="escribir" href="https://wa.me/5493533415352?text=Hola%2C%20vi%20la%20propuesta%20y%20quiero%20avanzar.">Escribir por WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p>© Perfil Edición · @perfil_edicion</p>
+    </div>
+  </footer>
+
+  <script>
+    // Al tocar «Elegir …» el mensaje de WhatsApp ya lleva el nivel que eligió. Sin esto el botón de abajo igual funciona.
+    (function () {
+      var boton = document.getElementById("escribir");
+      var base = "https://wa.me/5493533415352?text=";
+      document.querySelectorAll("[data-nivel]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          boton.href = base + encodeURIComponent("Hola, vi la propuesta y quiero el nivel " + a.getAttribute("data-nivel") + ".");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
