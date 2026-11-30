@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Página privada: solo entra quien tenga el enlace. No sale en Google ni está enlazada desde ninguna otra página. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Propuesta para Alfajores Chile · Perfil Edición</title>
+  <meta name="theme-color" content="#F8F7F3">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="Perfil Edición">
+  <meta property="og:title" content="Propuesta para Alfajores Chile">
+  <meta property="og:description" content="Mira los tres niveles de edición y arma tu presupuesto mensual.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Inconsolata:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Las tres tarjetas de nivel: video, precio y qué incluye */
+    .niveles { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 900px) { .niveles { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+    .nivel { display: flex; flex-direction: column; align-items: center; gap: 16px;
+      background: var(--papel); border: var(--borde) solid var(--tinta); border-radius: var(--radio);
+      padding: 24px 18px 26px; box-shadow: var(--sombra-x) var(--sombra-y) 0 var(--tinta); }
+    .nivel--medio { box-shadow: var(--sombra-x) var(--sombra-y) 0 var(--acento); }
+    .nivel__etiqueta { font-family: var(--f-etiqueta); font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+    .nivel__precio { font-family: var(--f-nombre); font-weight: 700; font-size: 52px; line-height: 1; }
+    .nivel__precio small { font-family: var(--f-texto); font-weight: 500; font-size: 16px; color: var(--gris); }
+    .nivel__lista { display: grid; gap: 10px; width: 100%; max-width: 300px; font-size: 16px; }
+    .nivel__lista li { padding-left: 26px; position: relative; }
+    .nivel__lista li::before { content: "✓"; position: absolute; left: 0; color: var(--bien); font-weight: 700; }
+    .nivel__lista li.mas { font-family: var(--f-etiqueta); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--acento); padding-left: 0; }
+    .nivel__lista li.mas::before { content: none; }
+    .nivel .boton { width: 100%; justify-content: center; font-size: 17px; min-height: 52px; margin-top: 4px; }
+    .nota { margin-top: 44px; max-width: 620px; font-size: 15px; color: var(--gris); }
+
+    /* Calculadora */
+    .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+    @media (min-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .atajos { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .atajo { font: 700 15px var(--f-etiqueta); min-height: 48px; padding: 8px 14px; cursor: pointer;
+      background: var(--papel); color: var(--tinta); border: var(--borde) solid var(--tinta); border-radius: var(--radio); }
+    .atajo[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+    .fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 0; border-top: 1px solid var(--neutro); }
+    .fila__nombre { font-weight: 600; font-size: 19px; }
+    .fila__precio { display: block; font-weight: 400; font-size: 15px; color: var(--gris); }
+    .contador { display: flex; align-items: center; gap: 8px; }
+    .contador button { width: 48px; height: 48px; font: 700 24px var(--f-texto); cursor: pointer;
+      background: var(--papel); color: var(--tinta); border: var(--borde) solid var(--tinta); border-radius: var(--radio); }
+    .contador input { width: 68px; height: 48px; text-align: center; font: 600 20px var(--f-texto); color: var(--tinta);
+      background: #fff; border: var(--borde) solid var(--tinta); border-radius: var(--radio); }
+    .escala { margin-top: 16px; font-size: 15px; color: var(--gris); }
+    .resumen { background: var(--papel); border: var(--borde) solid var(--tinta); border-radius: var(--radio);
+      padding: 24px 20px 28px; box-shadow: var(--sombra-x) var(--sombra-y) 0 var(--acento); }
+    .resumen dl { display: grid; gap: 8px; margin: 0 0 16px; }
+    .resumen dl div { display: flex; justify-content: space-between; gap: 12px; }
+    .resumen dd { margin: 0; font-weight: 600; text-align: right; }
+    .resumen__total { font: 700 56px/1.05 var(--f-nombre); }
+    .resumen__total small { font: 500 16px var(--f-texto); color: var(--gris); }
+    .resumen__aviso { margin: 16px 0 24px; font-weight: 600; color: var(--acento); min-height: 3.1em; }
+    .resumen .boton { width: 100%; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="index.html" aria-label="Perfil Edición">
+        <svg class="logo__simbolo" viewBox="17 19 66 61" aria-hidden="true" focusable="false">
+          <g transform="translate(5 6)" fill="#111111" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="22" width="56" height="40" rx="4"/><line x1="48" y1="56" x2="48" y2="72"/></g>
+          <rect x="20" y="22" width="56" height="40" rx="4" fill="#F8F7F3"/>
+          <g fill="none" stroke="#1259C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M55 62 H72 Q76 62 76 58 V26 Q76 22 72 22 H24 Q20 22 20 26 V58 Q20 62 24 62 H41"/>
+            <line x1="32" y1="22" x2="32" y2="62"/><line x1="64" y1="22" x2="64" y2="62"/>
+            <line x1="20" y1="35.3" x2="32" y2="35.3"/><line x1="20" y1="48.7" x2="32" y2="48.7"/>
+            <line x1="64" y1="35.3" x2="76" y2="35.3"/><line x1="64" y1="48.7" x2="76" y2="48.7"/>
+            <polygon points="43.5,35 54,42 43.5,49" fill="#1259C3"/>
+            <line x1="48" y1="56" x2="48" y2="72"/>
+          </g>
+        </svg>
+        <span class="logo__nombre">Perfil Edición</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion seccion--primera">
+      <div class="contenedor">
+        <p class="etiqueta">Propuesta · Alfajores Chile</p>
+        <h1 class="titulo">El mismo video, en <em>tres niveles</em></h1>
+        <p class="intro">Tomé un mismo video crudo y lo edité de tres maneras, para que veas la diferencia y elijas la que va con tu marca. Toca cada video para verlo con sonido. Los precios son por video. Abajo puedes <a href="#calculadora">armar tu presupuesto</a>.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-label="Los tres niveles">
+      <div class="contenedor">
+        <div class="niveles">
+
+          <article class="nivel">
+            <p class="nivel__etiqueta">Nivel 1 · Esencial</p>
+            <figure class="celular celular--chico">
+              <span class="celular__parlante" aria-hidden="true"></span>
+              <video class="celular__video" src="videos/nivel-15.mp4" poster="videos/nivel-15.jpg" controls preload="none" playsinline aria-label="Video editado en el nivel Esencial"></video>
+            </figure>
+            <p class="nivel__precio">US$15 <small>por video</small></p>
+            <ul class="nivel__lista" role="list">
+              <li>Subtítulos dinámicos, palabra por palabra</li>
+              <li>Palabra clave resaltada</li>
+              <li>Zooms en los cortes</li>
+              <li>3 a 5 imágenes o clips a pantalla completa</li>
+              <li>Efectos de sonido y música</li>
+            </ul>
+            <a class="boton boton--tinta" href="#calculadora" data-sumar="esencial">Sumar 1 Esencial</a>
+          </article>
+
+          <article class="nivel nivel--medio">
+            <p class="nivel__etiqueta">Nivel 2 · Dinámico</p>
+            <figure class="celular celular--chico">
+              <span class="celular__parlante" aria-hidden="true"></span>
+              <video class="celular__video" src="videos/nivel-25.mp4" poster="videos/nivel-25.jpg" controls preload="none" playsinline aria-label="Video editado en el nivel Dinámico"></video>
+            </figure>
+            <p class="nivel__precio">US$25 <small>por video</small></p>
+            <ul class="nivel__lista" role="list">
+              <li class="mas">Todo lo del Esencial, más:</li>
+              <li>Imágenes y clips casi continuos (b-roll)</li>
+              <li>Transiciones con movimiento (film burn)</li>
+              <li>Gancho y texto grande animado</li>
+              <li>Efectos de sonido completos</li>
+              <li>Portada</li>
+            </ul>
+            <a class="boton boton--acento" href="#calculadora" data-sumar="dinamico">Sumar 1 Dinámico</a>
+          </article>
+
+          <article class="nivel">
+            <p class="nivel__etiqueta">Nivel 3 · Completo</p>
+            <figure class="celular celular--chico">
+              <span class="celular__parlante" aria-hidden="true"></span>
+              <video class="celular__video" src="videos/nivel-35.mp4" poster="videos/nivel-35.jpg" controls preload="none" playsinline aria-label="Video editado en el nivel Completo"></video>
+            </figure>
+            <p class="nivel__precio">US$35 <small>por video</small></p>
+            <ul class="nivel__lista" role="list">
+              <li class="mas">Todo lo del Dinámico, más:</li>
+              <li>Motion graphics con la marca (colores, tipografía, logo)</li>
+              <li>Celular, comentarios y tarjetas animadas</li>
+              <li>Transición propia de tu marca</li>
+              <li>Cierre con tu logo</li>
+            </ul>
+            <a class="boton boton--tinta" href="#calculadora" data-sumar="completo">Sumar 1 Completo</a>
+          </article>
+
+        </div>
+        <p class="nota">Estos tres videos salen del mismo crudo para que la comparación sea justa. En tu caso, trabajo con tu material y tu marca.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="calculadora" aria-labelledby="calc-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="calc-titulo">Arma tu <em>presupuesto</em></h2>
+        <p class="intro">Elige cuántos videos quieres por mes y mezcla los niveles como te sirva. El descuento se calcula sobre el total de videos.</p>
+
+        <div class="calc">
+          <div>
+            <div class="atajos" role="group" aria-label="Mezclas sugeridas">
+              <button type="button" class="atajo" data-mezcla="9,2,1">12 videos</button>
+              <button type="button" class="atajo" data-mezcla="22,6,2">30 videos · recomendado</button>
+              <button type="button" class="atajo" data-mezcla="48,10,2">60 videos</button>
+            </div>
+            <div id="filas"></div>
+            <p class="escala">Descuentos: 5 % desde 12 videos · 12 % desde 30 · 20 % desde 60.</p>
+          </div>
+
+          <div class="resumen">
+            <div aria-live="polite">
+              <dl>
+                <div><dt>Videos por mes</dt><dd id="r-videos"></dd></div>
+                <div><dt>Subtotal</dt><dd id="r-suelto"></dd></div>
+                <div><dt>Descuento</dt><dd id="r-descuento"></dd></div>
+                <div><dt>Promedio por video</dt><dd id="r-promedio"></dd></div>
+              </dl>
+              <p class="etiqueta">Total mensual</p>
+              <p class="resumen__total"><span id="r-total"></span> <small>por mes</small></p>
+              <p class="resumen__aviso" id="r-aviso"></p>
+            </div>
+            <a class="boton boton--acento" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <p class="nota">Videos verticales de hasta 60 segundos, con tu material. Cambios incluidos: 1 ronda en Esencial y 2 en Dinámico y Completo. No incluye grabación, guiones, corrección de color, publicación ni la edición de capítulos largos de YouTube.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p>© Perfil Edición · @perfil_edicion</p>
+    </div>
+  </footer>
+
+  <script>
+    // Calculadora del presupuesto. Los precios y la escala de descuentos están solo acá arriba.
+    (function () {
+      var NIVELES = [
+        { clave: "esencial", nombre: "Esencial", precio: 15 },
+        { clave: "dinamico", nombre: "Dinámico", precio: 25 },
+        { clave: "completo", nombre: "Completo", precio: 35 }
+      ];
+      // De mayor a menor: se usa el primer escalón que se alcanza.
+      var ESCALA = [{ desde: 60, pct: 20 }, { desde: 30, pct: 12 }, { desde: 12, pct: 5 }];
+      var MAXIMO = 300;
+      var cantidad = [22, 6, 2]; // arranca en la opción recomendada
+
+      var $ = function (id) { return document.getElementById(id); };
+      var dinero = function (n) { return "US$" + n.toLocaleString("es-CL", { maximumFractionDigits: 2 }); };
+      var videos = function (n) { return n + (n === 1 ? " video" : " videos"); };
+
+      $("filas").innerHTML = NIVELES.map(function (n, i) {
+        return '<div class="fila"><label class="fila__nombre" for="c-' + n.clave + '">' + n.nombre +
+          '<span class="fila__precio">US$' + n.precio + ' por video</span></label><div class="contador">' +
+          '<button type="button" data-i="' + i + '" data-paso="-1" aria-label="Quitar un video ' + n.nombre + '">−</button>' +
+          '<input id="c-' + n.clave + '" data-i="' + i + '" type="number" inputmode="numeric" min="0" max="' + MAXIMO + '">' +
+          '<button type="button" data-i="' + i + '" data-paso="1" aria-label="Sumar un video ' + n.nombre + '">+</button></div></div>';
+      }).join("");
+
+      function limitar(v) { return Math.min(MAXIMO, Math.max(0, Math.floor(Number(v) || 0))); }
+
+      function pintar(escribiendo) {
+        var total = 0, suelto = 0;
+        NIVELES.forEach(function (n, i) {
+          total += cantidad[i];
+          suelto += cantidad[i] * n.precio;
+          var campo = $("c-" + n.clave);
+          if (campo !== escribiendo) campo.value = cantidad[i];
+        });
+        var escalon = ESCALA.filter(function (e) { return total >= e.desde; })[0];
+        var pct = escalon ? escalon.pct : 0;
+        var final = Math.round(suelto * (100 - pct) / 100);
+
+        $("r-videos").textContent = total;
+        $("r-suelto").textContent = dinero(suelto);
+        $("r-descuento").textContent = pct ? pct + " % (−" + dinero(suelto - final) + ")" : "Sin descuento";
+        $("r-promedio").textContent = total ? dinero(final / total) : "—";
+        $("r-total").textContent = dinero(final);
+
+        var siguiente = ESCALA.filter(function (e) { return total < e.desde; }).pop();
+        $("r-aviso").textContent = !total ? "Suma videos para ver tu precio."
+          : siguiente ? "Suma " + videos(siguiente.desde - total) + " y pasas al " + siguiente.pct + " % de descuento."
+          : "Ya tienes el descuento más alto.";
+
+        document.querySelectorAll("[data-mezcla]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-mezcla") === cantidad.join(",")));
+        });
+
+        var enviar = $("enviar");
+        if (!total) {
+          enviar.removeAttribute("href");
+          enviar.setAttribute("aria-disabled", "true");
+          return;
+        }
+        var lineas = ["Hola Efraín, soy de Alfajores Chile. Armé este presupuesto mensual:"];
+        NIVELES.forEach(function (n, i) {
+          if (cantidad[i]) lineas.push("• " + cantidad[i] + " " + n.nombre + " (US$" + n.precio + " c/u)");
+        });
+        lineas.push("Total de videos: " + total);
+        if (pct) lineas.push("Descuento: " + pct + " % sobre " + dinero(suelto));
+        lineas.push("Total mensual: " + dinero(final));
+        enviar.removeAttribute("aria-disabled");
+        enviar.href = "https://wa.me/5493533415352?text=" + encodeURIComponent(lineas.join("\n"));
+      }
+
+      $("filas").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-paso]");
+        if (!b) return;
+        var i = Number(b.getAttribute("data-i"));
+        cantidad[i] = limitar(cantidad[i] + Number(b.getAttribute("data-paso")));
+        pintar();
+      });
+      $("filas").addEventListener("input", function (e) {
+        cantidad[Number(e.target.getAttribute("data-i"))] = limitar(e.target.value);
+        pintar(e.target);
+      });
+      $("filas").addEventListener("change", function () { pintar(); });
+      document.querySelectorAll("[data-mezcla]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cantidad = b.getAttribute("data-mezcla").split(",").map(Number);
+          pintar();
+        });
+      });
+      // «Sumar 1 …» de las tarjetas: la primera vez empieza de cero, para que arme su propia mezcla.
+      var tocada = false;
+      document.querySelectorAll("[data-sumar]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (!tocada) cantidad = [0, 0, 0];
+          tocada = true;
+          NIVELES.forEach(function (n, i) {
+            if (n.clave === a.getAttribute("data-sumar")) cantidad[i] = limitar(cantidad[i] + 1);
+          });
+          pintar();
+        });
+      });
+      $("calculadora").addEventListener("click", function () { tocada = true; });
+
+      pintar();
+    })();
+  </script>
+</body>
+</html>
