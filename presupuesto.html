@@ -6,12 +6,12 @@
 
   <!-- Página privada: solo entra quien tenga el enlace. No sale en Google ni está enlazada desde ninguna otra página. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Propuesta para Alfajores Chile · Perfil Edición</title>
+  <title>Arma tu presupuesto · Perfil Edición</title>
   <meta name="theme-color" content="#F8F7F3">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_LA">
   <meta property="og:site_name" content="Perfil Edición">
-  <meta property="og:title" content="Propuesta para Alfajores Chile">
+  <meta property="og:title" content="Arma tu presupuesto de edición">
   <meta property="og:description" content="Mira los tres niveles de edición y arma tu presupuesto mensual.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -65,6 +65,8 @@
     .resumen__total small { font: 500 16px var(--f-texto); color: var(--gris); }
     .resumen__aviso { margin: 16px 0 24px; font-weight: 600; color: var(--acento); min-height: 3.1em; }
     .resumen .boton { width: 100%; justify-content: center; }
+    .oferta__enlace { margin-top: 28px; font-family: var(--f-etiqueta); font-weight: 700; }
+    .oferta__enlace a { color: inherit; }
   </style>
 </head>
 <body>
@@ -91,7 +93,7 @@
   <main id="contenido">
     <section class="seccion seccion--primera">
       <div class="contenedor">
-        <p class="etiqueta">Propuesta · Alfajores Chile</p>
+        <p class="etiqueta">Propuesta</p>
         <h1 class="titulo">El mismo video, en <em>tres niveles</em></h1>
         <p class="intro">Tomé un mismo video crudo y lo edité de tres maneras, para que veas la diferencia y elijas la que va con tu marca. Toca cada video para verlo con sonido. Los precios son por video. Abajo puedes <a href="#calculadora">armar tu presupuesto</a>.</p>
       </div>
@@ -193,6 +195,15 @@
         <p class="nota">Videos verticales de hasta 60 segundos, con tu material. Cambios incluidos: 1 ronda en Esencial y 2 en Dinámico y Completo. No incluye grabación, guiones, corrección de color, publicación ni la edición de capítulos largos de YouTube.</p>
       </div>
     </section>
+
+    <section class="seccion seccion--acento" aria-labelledby="oferta-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="oferta-titulo">¿Quieres una <em>mejor oferta</em>?</h2>
+        <p class="intro">Háblame por privado y la armamos según lo que necesitas.</p>
+        <a class="boton boton--papel" href="https://wa.me/5493533415352?text=Hola%20Efra%C3%ADn%2C%20vi%20la%20propuesta%20y%20quiero%20una%20mejor%20oferta." target="_blank" rel="noopener">Escribir por WhatsApp <span aria-hidden="true">→</span></a>
+        <p class="oferta__enlace"><a href="https://wa.me/5493533415352" target="_blank" rel="noopener">wa.me/5493533415352</a></p>
+      </div>
+    </section>
   </main>
 
   <footer class="pie">
@@ -261,7 +272,7 @@
           enviar.setAttribute("aria-disabled", "true");
           return;
         }
-        var lineas = ["Hola Efraín, soy de Alfajores Chile. Armé este presupuesto mensual:"];
+        var lineas = ["Hola Efraín, armé este presupuesto mensual:"];
         NIVELES.forEach(function (n, i) {
           if (cantidad[i]) lineas.push("• " + cantidad[i] + " " + n.nombre + " (US$" + n.precio + " c/u)");
         });
