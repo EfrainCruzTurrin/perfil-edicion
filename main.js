@@ -20,10 +20,10 @@ const WHATSAPP = "5493533415352";
 // Video de la portada (clip corto vertical, idealmente MP4 de menos de 2 MB).
 // Déjalo vacío ("") y se muestra el símbolo animado.
 // Ejemplo: const VIDEO_PORTADA = "video/portada.mp4";
-const VIDEO_PORTADA = "";
+const VIDEO_PORTADA = "videos/portada.mp4";
 // Imagen que se ve antes de que cargue el video (opcional).
 // Ejemplo: const POSTER_PORTADA = "video/portada.webp";
-const POSTER_PORTADA = "";
+const POSTER_PORTADA = "videos/portada.jpg";
 
 /* =========================================================
    A partir de aquí no hace falta tocar nada
@@ -121,6 +121,15 @@ if (formulario) {
     else window.location.href = enlace;
   });
 }
+
+/* ---------- "Sin grabarme": llega al formulario con las opciones marcadas ---------- */
+document.querySelectorAll("[data-sin-camara]").forEach((enlace) => {
+  enlace.addEventListener("click", () => {
+    document.querySelectorAll('[data-formulario] input[type="radio"]').forEach((opcion) => {
+      if (opcion.value.startsWith("Contenido completo") || opcion.value.startsWith("Nadie")) opcion.checked = true;
+    });
+  });
+});
 
 /* ---------- Trabajos: uno a la vez ----------
    Si alguien pone play en un video, los demás se pausan
